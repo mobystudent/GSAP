@@ -5,7 +5,6 @@ $color-sandBeige: #E6D2B5;
 $color-sand: #D1B296;
 $color-terracotta: #A9472C;
 $color-oliveMoss: #758353;
-$color-white: #FFF928;
 $color-hover: #9F5239;
 $color-surface: rgba(255, 255, 255, 0.72);
 $color-text: #211a1a;
@@ -17,16 +16,18 @@ $radius-md: 14px;
 $radius-sm: 10px;
 $shadow-sm: 0 18px 45px rgba(0, 0, 0, 0.10);
 
-$container-width: 1440px;
+$container-width: 1920px;
 $container-padding: 40px;
+
+$public-path: '../../public/';
 
 @font-face {
   font-family: 'Hagrid Trial';
-  src: url('../assets/fonts/HagridTrial-Italic.eot');
-  src: url('../assets/fonts/HagridTrial-Italic.eot?#iefix') format('embedded-opentype'),
-        url('../assets/fonts/HagridTrial-Italic.woff2') format('woff2'),
-        url('../assets/fonts/HagridTrial-Italic.woff') format('woff'),
-        url('../assets/fonts/HagridTrial-Italic.svg#HagridTrial-Italic') format('svg');
+  src: url('#{$public-path}fonts/HagridTrial-Italic.eot');
+  src: url('#{$public-path}fonts/HagridTrial-Italic.eot?#iefix') format('embedded-opentype'),
+        url('#{$public-path}fonts/HagridTrial-Italic.woff2') format('woff2'),
+        url('#{$public-path}fonts/HagridTrial-Italic.woff') format('woff'),
+        url('#{$public-path}fonts/HagridTrial-Italic.svg#HagridTrial-Italic') format('svg');
   font-weight: normal;
   font-style: italic;
   font-display: swap;
@@ -34,11 +35,11 @@ $container-padding: 40px;
 
 @font-face {
   font-family: 'Hagrid Trial';
-  src: url('../assets/fonts/HagridTrial-Regular.eot');
-  src: url('../assets/fonts/HagridTrial-Regular.eot?#iefix') format('embedded-opentype'),
-        url('../assets/fonts/HagridTrial-Regular.woff2') format('woff2'),
-        url('../assets/fonts/HagridTrial-Regular.woff') format('woff'),
-        url('../assets/fonts/HagridTrial-Regular.svg#HagridTrial-Regular') format('svg');
+  src: url('#{$public-path}fonts/HagridTrial-Regular.eot');
+  src: url('#{$public-path}fonts/HagridTrial-Regular.eot?#iefix') format('embedded-opentype'),
+        url('#{$public-path}fonts/HagridTrial-Regular.woff2') format('woff2'),
+        url('#{$public-path}fonts/HagridTrial-Regular.woff') format('woff'),
+        url('#{$public-path}fonts/HagridTrial-Regular.svg#HagridTrial-Regular') format('svg');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -54,12 +55,11 @@ $font-heading: 400 14px/150% 'Hagrid Trial', sans-serif;;
 html,
 body {
   height: 100%;
-  background: $color-ivory;
+  background: white;
 }
 
-.body {
+body {
   font: $font;
-  letter-spacing: -2%;
   color: $color-charcoalBrown;
   min-height: 100svh;
   margin: 0;
@@ -70,16 +70,30 @@ body {
 }
 
 .container {
-  width: min($container-width, 100%);
+  width: min($container-width, calc(100% - $container-padding * 2));
   margin-inline: auto;
   padding-inline: $container-padding;
+
+  @media (max-width: 767px) {
+    padding-inline: 15px;
+  }
+}
+
+.app {
+  max-width: 1920px;
+  margin: 0 auto;
+  background: $color-ivory;
 }
 
 .header {
-  padding: 18px 0;
+  position: relative;
+  padding: 24px 0;
+  container-type: inline-size;
+  container-name: header;
+  border-bottom: 1px solid $color-sand;
 }
 
-.header__container {
+.header__wrap {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -87,17 +101,8 @@ body {
 }
 
 .header__logo {
-  font-family: $font-heading;
-  text-decoration: none;
-  color: $color-text;
-  font-weight: 800;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  font-size: 18px;
-}
-
-.header__logo .small {
-  color: $color-hover;
+  width: 135px;
+  height: auto;
 }
 
 .nav {
@@ -108,42 +113,106 @@ body {
 .nav__list {
   flex: 1 0 auto;
   list-style: none;
-  padding: 0;
+  padding-inline: 20px;
   margin: 0;
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 22px;
 }
 
 .nav__link {
+  display: flex;
+  align-items: center;
   text-decoration: none;
   color: $color-text;
-  font-size: 13px;
-  font-weight: 650;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.9;
-  transition: opacity 180ms ease;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 120%;
+  transition: opacity .25ms ease;
 }
 
 .nav__link:hover {
-  opacity: 1;
+  color: $color-terracotta;
 }
 
 .nav__link--active {
-  color: $color-brick;
+  row-gap: 4px;
+  color: $color-terracotta;
+}
+
+.nav__link--active::before {
+  content: "";
+  display: inline-flex;
+  width: 12px;
+  height: 20px;
+  margin-inline-end: 4px;
+  margin-block-end: -4px;
+  background: center/cover no-repeat url('#{$public-path}images/slash.png');
 }
 
 .header__menu-button {
   display: none;
-  border: 1px solid $color-border;
+  font: inherit;
+  font-weight: 500;
+  border: none;
   background: transparent;
-  border-radius: 999px;
-  padding: 10px 14px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: $color-text;
+  padding: 15px;
+  margin: -15px;
+}
+
+.header__mobile-menu {
+  display: flex;
+  flex-flow: column;
+  justify-content: space-between;
+  row-gap: 30px;
+  position: absolute;
+  top: 76px;
+  left: 0;
+  width: calc(100svw - 30px);
+  height: calc(100svh - 136px);
+  padding: 40px 15px 20px;
+  background: $color-ivory;
+  z-index: 100;
+}
+
+.nav__link-wrap {
+  padding: 45px 15px 15px;
+  background: $color-charcoalBrown;
+}
+
+@container header (max-width: 767px) {
+  .header {
+    background: $color-ivory;
+  }
+
+  .nav__list:not(.header__mobile-menu .nav__list),
+  .nav__link--contact:not(.header__mobile-menu .nav__link--contact) {
+    display: none;
+  }
+
+  .nav__link {
+    gap: 20px;
+    padding: 0;
+    font-size: 24px;
+  }
+
+  .header__menu-button {
+    display: flex;
+  }
+
+  .header__logo {
+    width: 110px;
+  }
+
+  .header__mobile-menu .nav__link--contact {
+    font-size: 22px;
+    color: $color-ivory;
+  }
+
+  .nav__list {
+    flex-flow: column;
+    align-items: start;
+  }
 }
 
 .main {
@@ -628,14 +697,6 @@ body {
 }
 
 @media (max-width: 720px) {
-  .nav__list {
-    display: none;
-  }
-
-  .header__menu-button {
-    display: inline-flex;
-  }
-
   .hero {
     padding: 32px 0 44px;
   }
