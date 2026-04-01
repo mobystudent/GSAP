@@ -1,4 +1,5 @@
-import Header from "../Components/Header";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
 export default function Home() {
   return (
@@ -216,34 +217,7 @@ export default function Home() {
       {/*    </div>*/}
       {/*  </section>*/}
       </main>
-      {/*<footer className="footer">*/}
-      {/*  <div className="footer__container">*/}
-      {/*    <div className="footer__brand">*/}
-      {/*      <a className="footer__logo" href="#">BASIL</a>*/}
-      {/*      <p className="footer__text">Architecture and interior design studio.</p>*/}
-      {/*    </div>*/}
-      {/*    <nav className="footer__nav footer-nav" aria-label="Footer links">*/}
-      {/*      <ul className="footer__list">*/}
-      {/*        <li className="footer__item">*/}
-      {/*          <a className="footer__link" href="#">Work</a>*/}
-      {/*        </li>*/}
-      {/*        <li className="footer__item">*/}
-      {/*          <a className="footer__link" href="#">Studio</a>*/}
-      {/*        </li>*/}
-      {/*        <li className="footer__item">*/}
-      {/*          <a className="footer__link" href="#">Journal</a>*/}
-      {/*        </li>*/}
-      {/*        <li className="footer__item">*/}
-
-      {/*        </li>*/}
-      {/*      </ul>*/}
-      {/*    </nav>*/}
-      {/*    <address className="footer__contacts">*/}
-      {/*      <a className="footer__contact" href="mailto:hello@basil.studio">hello@basil.studio</a>*/}
-      {/*      <a className="footer__contact" href="tel:15552048245">+1 (555) 204-8245</a>*/}
-      {/*    </address>*/}
-      {/*  </div>*/}
-      {/*</footer>*/}
+      <Footer />
     </div>
   )
 }

@@ -1,15 +1,14 @@
 import { useState, useEffect, useRef } from "react";
+import { headerPages, contactPage } from '../../data';
 import gsap from "gsap";
 
 export default function Header() {
   const [ statusMenu, setStatusMenu ] = useState(false);
   const menuRef = useRef(null);
-
-  const navListArr = ['Home', 'About', 'Bases', 'Services', 'Blog'];
-  const navList = navListArr.map((item) => {
+  const navList = headerPages.map((item) => {
     return (
-      <li key={ item } className="nav__item">
-        <a className="nav__link" href={ `/${ item.toLowerCase() }` }>{ item }</a>
+      <li key={ item.title } className="nav__item">
+        <a className="nav__link" href={ item.href }>{ item.title }</a>
       </li>
     );
   });
@@ -49,7 +48,7 @@ export default function Header() {
     <header className="header">
       <div className="container">
         <div className="header__wrap">
-          <a className="header__logo" href="/" aria-label="Architect Studio">
+          <a className="header__logo" href="/" aria-label="Base/39">
             <picture>
               <source
                 srcSet="/images/logo/logo@2x.webp 2x, /images/logo/logo.webp 1x"
@@ -57,7 +56,7 @@ export default function Header() {
               />
               <img
                 src="/images/logo/logo.png"
-                alt="Architect Studio logo"
+                alt="Base/39 logo"
                 width="135"
                 height="24"
                 loading="eager"
@@ -70,7 +69,7 @@ export default function Header() {
               { navList }
             </ul>
           </nav>
-          <a className="nav__link nav__link--contact" href="#">Contact</a>
+          <a className="nav__link nav__link--contact" href={ contactPage.href }>{ contactPage.title }</a>
           <button
             className="header__menu-button"
             type="button"
@@ -92,7 +91,7 @@ export default function Header() {
             </ul>
           </nav>
           <div className="nav__link-wrap">
-            <a className="nav__link nav__link--contact" href="#">Contact</a>
+            <a className="nav__link nav__link--contact" href={ contactPage.href }>{ contactPage.title }</a>
           </div>
         </div>
       </div>
