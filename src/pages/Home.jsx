@@ -1,4 +1,5 @@
 import Header from "../components/Header";
+import InterestedIn from "../components/InterestedIn";
 import Footer from "../components/Footer";
 
 export default function Home() {
@@ -196,26 +197,7 @@ export default function Home() {
       {/*      </article>*/}
       {/*    </div>*/}
       {/*  </section>*/}
-
-      {/*  <section className="benefits">*/}
-      {/*    <div className="benefits__container">*/}
-      {/*      <h2 className="benefits__title">Human-Centered Architecture Process</h2>*/}
-      {/*      <ul className="benefits__list">*/}
-      {/*        <li className="benefits__item benefit-card">*/}
-      {/*          <h3 className="benefit-card__title">Research</h3>*/}
-      {/*          <p className="benefit-card__text">We analyze context, goals, and user behavior.</p>*/}
-      {/*        </li>*/}
-      {/*        <li className="benefits__item benefit-card">*/}
-      {/*          <h3 className="benefit-card__title">Design</h3>*/}
-      {/*          <p className="benefit-card__text">We shape systems, aesthetics, and experience.</p>*/}
-      {/*        </li>*/}
-      {/*        <li className="benefits__item benefit-card">*/}
-      {/*          <h3 className="benefit-card__title">Delivery</h3>*/}
-      {/*          <p className="benefit-card__text">We supervise implementation and final details.</p>*/}
-      {/*        </li>*/}
-      {/*      </ul>*/}
-      {/*    </div>*/}
-      {/*  </section>*/}
+        <InterestedIn />
       </main>
       <Footer />
     </div>
