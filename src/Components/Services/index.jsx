@@ -31,8 +31,8 @@ export default function Services() {
   return (
     <section className="services">
       <div className="container">
-        <header className="services__header">
-          <span className="services__tab">/ Services</span>
+        <header className="tab tab--services">
+          <span className="tab__text">/ Private Bases</span>
         </header>
         <div className="services__info">
           <h2 className="services__title">License Packages</h2>
