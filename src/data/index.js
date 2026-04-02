@@ -1,3 +1,7 @@
+import Starter from "../../public/svg/Starter.svg";
+import Creative from "../../public/svg/Creative.svg";
+import Professional from "../../public/svg/Professional.svg";
+
 export const headerPages = [
   {
     title: 'Home',
@@ -85,4 +89,27 @@ export const followUs  = [
     title: 'Instagram',
     href: '#'
   },
+];
+export const services = [
+  {
+    title: 'Starter License',
+    icon: Starter,
+    width: 76,
+    height: 76,
+    text: 'Students and fresh graduates (AUS / UOS)'
+  },
+  {
+    title: 'Creative License',
+    icon: Creative,
+    width: 76,
+    height: 73,
+    text: 'Students and fresh graduates (AUS / UOS)'
+  },
+  {
+    title: 'Professional License',
+    icon: Professional,
+    width: 61,
+    height: 79,
+    text: 'Alumni (2+ years), professors, entrepreneurs'
+  }
 ];

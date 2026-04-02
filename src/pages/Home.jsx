@@ -1,4 +1,5 @@
 import Header from "../components/Header";
+import Services from "../components/Services";
 import InterestedIn from "../components/InterestedIn";
 import Footer from "../components/Footer";
 
@@ -138,65 +139,7 @@ export default function Home() {
       {/*      </ul>*/}
       {/*    </div>*/}
       {/*  </section>*/}
-
-      {/*  <section className="highlight">*/}
-      {/*    <div className="highlight__container">*/}
-      {/*      <div className="highlight__media">*/}
-      {/*        <picture>*/}
-      {/*          <source*/}
-      {/*            srcSet="/images/interior-placeholder.svg 2x, /images/interior-placeholder.svg 1x"*/}
-      {/*            type="image/svg+xml"*/}
-      {/*          />*/}
-      {/*          <img*/}
-      {/*            className="highlight__image"*/}
-      {/*            src="/images/interior-placeholder.svg"*/}
-      {/*            alt="Warm interior with circular architectural opening"*/}
-      {/*          />*/}
-      {/*        </picture>*/}
-      {/*      </div>*/}
-      {/*    </div>*/}
-      {/*  </section>*/}
-
-      {/*  <section className="showcase">*/}
-      {/*    <div className="showcase__container">*/}
-      {/*      <article className="showcase__card showcase__card--large">*/}
-      {/*        <picture>*/}
-      {/*          <source*/}
-      {/*            srcSet="/images/interior-placeholder.svg 2x, /images/interior-placeholder.svg 1x"*/}
-      {/*            type="image/svg+xml"*/}
-      {/*          />*/}
-      {/*          <img*/}
-      {/*            className="showcase__image"*/}
-      {/*            src="/images/interior-placeholder.svg"*/}
-      {/*            alt="Open plan office with modern furniture"*/}
-      {/*          />*/}
-      {/*        </picture>*/}
-      {/*        <div className="showcase__content">*/}
-      {/*          <p className="showcase__meta">Open Space Workspace</p>*/}
-      {/*          <h2 className="showcase__title">A Place to Build Any Idea You Need</h2>*/}
-      {/*          <a className="showcase__link" href="#">Read story</a>*/}
-      {/*        </div>*/}
-      {/*      </article>*/}
-      {/*      <article className="showcase__card showcase__card--small">*/}
-      {/*        <picture>*/}
-      {/*          <source*/}
-      {/*            srcSet="/images/interior-placeholder.svg 2x, /images/interior-placeholder.svg 1x"*/}
-      {/*            type="image/svg+xml"*/}
-      {/*          />*/}
-      {/*          <img*/}
-      {/*            className="showcase__image"*/}
-      {/*            src="/images/interior-placeholder.svg"*/}
-      {/*            alt="Architectural model on a table"*/}
-      {/*          />*/}
-      {/*        </picture>*/}
-      {/*        <div className="showcase__content">*/}
-      {/*          <p className="showcase__meta">Concept Development</p>*/}
-      {/*          <h3 className="showcase__title">From Sketch to Space</h3>*/}
-      {/*          <a className="showcase__link" href="#">Learn more</a>*/}
-      {/*        </div>*/}
-      {/*      </article>*/}
-      {/*    </div>*/}
-      {/*  </section>*/}
+        <Services />
         <InterestedIn />
       </main>
       <Footer />
