@@ -1,4 +1,5 @@
 import Header from "../components/Header";
+import Workspace from "../components/PrivateBases";
 import PrivateBases from "../components/PrivateBases";
 import Services from "../components/Services";
 import InterestedIn from "../components/InterestedIn";
@@ -140,6 +141,7 @@ export default function Home() {
       {/*      </ul>*/}
       {/*    </div>*/}
       {/*  </section>*/}
+        <Workspace />
         <PrivateBases />
         <Services />
         <InterestedIn />
