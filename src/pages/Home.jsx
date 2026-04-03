@@ -1,4 +1,5 @@
 import Header from "../components/Header";
+import Intro from "../components/Intro";
 import Info from "../components/Info";
 import Workspace from "../components/Workspace";
 import PrivateBases from "../components/PrivateBases";
@@ -38,16 +39,7 @@ export default function Home() {
       {/*    </div>*/}
       {/*  </section>*/}
 
-      {/*  <section className="intro">*/}
-      {/*    <div className="container">*/}
-      {/*      <p className="intro__label">About</p>*/}
-      {/*      <h2 className="intro__title">Design of Form, Function and Distinction</h2>*/}
-      {/*      <p className="intro__text">*/}
-      {/*        Our studio develops architectural concepts from the first sketch to final*/}
-      {/*        implementation, balancing context, comfort, and identity.*/}
-      {/*      </p>*/}
-      {/*    </div>*/}
-      {/*  </section>*/}
+        <Intro />
         <Info
           title="Base1"
           subtitle="Central Gathering Space"
