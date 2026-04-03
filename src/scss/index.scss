@@ -330,6 +330,137 @@ body {
   line-height: 1.6;
 }
 
+/* Info */
+.info {
+  container-type: inline-size;
+  container-name: info;
+}
+
+.info__wrap {
+  display: flex;
+  justify-content: space-between;
+}
+
+.info__content {
+  display: flex;
+  flex-flow: column;
+  flex: 1 1 auto;
+  padding: 55px 0 65px;
+  padding-inline-end: 40px;
+  max-width: 415px;
+  min-width: 385px;
+}
+
+.info__hgroup {
+  display: flex;
+  flex-flow: column;
+  row-gap: 10px;
+  margin-bottom: 30px;
+}
+
+.info__title {
+  font-weight: 500;
+  font-size: 50px;
+  line-height: 100%;
+  margin: 0;
+}
+
+.info__subtitle {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 140%;
+}
+
+.info__text {
+  letter-spacing: -.28px;
+  margin-block: auto 30px;
+}
+
+.info__picture {
+  position: relative;
+  flex: 1 2 auto;
+  max-width: 945px;
+  margin-inline-end: -40px;
+  overflow: hidden;
+
+  picture {
+    display: flex;
+    overflow: hidden;
+
+    img {
+      width: auto;
+      height: auto;
+    }
+  }
+}
+
+.info__picture::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 70px;
+  height: 100%;
+  background: linear-gradient(to right, $color-ivory 0%, rgba($color-ivory, 0) 100%);
+  z-index: 1;
+}
+
+@container info (max-width: 1920px) {
+  .info__wrap {
+    justify-content: space-evenly;
+  }
+}
+
+@container info (max-width: 1440px) {
+  .info__wrap {
+    justify-content: space-between;
+  }
+}
+
+@container info (max-width: 767px) {
+  .info__wrap {
+    flex-flow: column;
+    row-gap: 85px;
+  }
+
+  .info__content {
+    padding: 25px 0 0;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .info__hgroup {
+    row-gap: 15px;
+  }
+
+  .info__title {
+    font-size: 35px;
+  }
+
+  .info__text {
+    margin-block: 0 30px;
+  }
+
+  .info__picture {
+    max-width: calc(100% + 30px);
+    margin-inline: -15px;
+
+    picture img {
+      width: 100%;
+    }
+  }
+
+  .info__picture::after {
+    display: none;
+  }
+
+  .button--info {
+    margin-top: 20px;
+    width: 100%;
+    text-align: start;
+  }
+}
+
 .button {
   align-self: flex-start;
   font-weight: 500;
@@ -338,9 +469,9 @@ body {
   text-align: left;
   border: none;
   padding: 40px 15px 15px;
-  margin-top: 15px;
 
   &--private-bases {
+    margin-top: 15px;
     line-height: 100%;
     color: $color-ivory;
     background: $color-charcoalBrown;
@@ -350,6 +481,12 @@ body {
     align-self: flex-end;
     color: $color-charcoalBrown;
     background: $color-ivory;
+  }
+
+  &--info {
+    line-height: 120%;
+    color: $color-ivory;
+    background: $color-charcoalBrown;
   }
 }
 
@@ -451,7 +588,7 @@ body {
   line-height: 100%;
   text-transform: capitalize;
   color: $color-charcoalBrown;
-  margin: 0 0 130px;
+  margin-block: 0 130px;
 }
 
 .private-bases__text {

@@ -10,7 +10,7 @@ export default function Services() {
       text = ''
     } = item;
     return (
-      <li className="services__item">
+      <li key={title} className="services__item">
         <header className="services__item-header">
           <img
             className="services__item-icon"
