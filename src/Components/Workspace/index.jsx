@@ -32,10 +32,10 @@ export default function Workspace() {
       <div className="workspace__container">
         <div className="container">
           <div className="workspace__wrapper">
-            <header className="workspace__header">
-              <span className="workspace__header-text">More than a workspace —</span>
-              <span className="workspace__header-text">a place where ideas slow down, connect</span>
-            </header>
+            <div className="line">
+              <span className="line__text line__text--light">More than a workspace —</span>
+              <span className="line__text line__text--light">a place where ideas slow down, connect</span>
+            </div>
             <footer className="workspace__footer">
               <div className="workspace__wrap">
                 <h2 className="workspace__title">Startups & Entrepreneurs</h2>

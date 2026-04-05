@@ -1,4 +1,5 @@
 import Header from "../components/Header";
+import Hero from "../components/Hero";
 import AboutBase from "../components/AboutBase";
 import Intro from "../components/Intro";
 import Info from "../components/Info";
@@ -13,32 +14,7 @@ export default function Home() {
     <div className="app">
       <Header />
       <main className="main">
-      {/*  <section className="hero">*/}
-      {/*    <div className="container">*/}
-      {/*      <div className="hero__content">*/}
-      {/*        <p className="hero__eyebrow">Creative Architecture Agency</p>*/}
-      {/*        <h1 className="hero__title">A Creative Ecosystem for Collaboration and Growth</h1>*/}
-      {/*        <p className="hero__description">*/}
-      {/*          We design meaningful interiors and public spaces where ideas, aesthetics, and*/}
-      {/*          function work together.*/}
-      {/*        </p>*/}
-      {/*        <a className="hero__cta" href="#">Explore Projects</a>*/}
-      {/*      </div>*/}
-      {/*      <div className="hero__media">*/}
-      {/*        <picture>*/}
-      {/*          <source*/}
-      {/*            srcSet="/images/interior-placeholder.svg 2x, /images/interior-placeholder.svg 1x"*/}
-      {/*            type="image/svg+xml"*/}
-      {/*          />*/}
-      {/*          <img*/}
-      {/*            className="hero__image"*/}
-      {/*            src="/images/interior-placeholder.svg"*/}
-      {/*            alt="Modern architectural interior with warm natural materials"*/}
-      {/*          />*/}
-      {/*        </picture>*/}
-      {/*      </div>*/}
-      {/*    </div>*/}
-      {/*  </section>*/}
+        <Hero />
         <AboutBase />
         <Intro />
         <Info
