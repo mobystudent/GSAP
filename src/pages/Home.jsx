@@ -1,4 +1,5 @@
 import Header from "../components/Header";
+import AboutBase from "../components/AboutBase";
 import Intro from "../components/Intro";
 import Info from "../components/Info";
 import Workspace from "../components/Workspace";
@@ -38,7 +39,7 @@ export default function Home() {
       {/*      </div>*/}
       {/*    </div>*/}
       {/*  </section>*/}
-
+        <AboutBase />
         <Intro />
         <Info
           title="Base1"

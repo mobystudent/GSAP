@@ -29,9 +29,7 @@ export default function Workspace() {
 
   return (
     <section className="workspace">
-      <div
-        className="workspace__container"
-      >
+      <div className="workspace__container">
         <div className="container">
           <div className="workspace__wrapper">
             <header className="workspace__header">
