@@ -11,50 +11,40 @@ export default function AboutBase() {
     const aboutBase = document.querySelector(".about-base");
     const aboutBaseTitle = document.querySelector(".about-base__title");
 
-    // gsap.set(".about-base__title", { opacity: 0.5 });
-    const split = SplitText.create(aboutBaseTitle, {
-        type: "lines, words, chars",
-        mask: "words",
+    SplitText.create(aboutBaseTitle, {
+        type: "lines, chars",
         linesClass: "lines",
         autoSplit: true,
-      }
-    );
+        onSplit: (self) => {
+          self.lines.forEach(() => {
+            const timeline = gsap.timeline({
+              scrollTrigger: {
+                trigger: aboutBase,
+                start: "top 40%",
+                end: "bottom 80%",
+                toggleActions: "play reverse play reverse",
+                scrub: 0.5,
+              }
+            });
 
-    gsap.fromTo(split.chars,
-{
-      opacity: 0.8,
-    },
-{
-        duration: 50,
-        opacity: 1,
-        stagger: 1,
-        scrollTrigger: {
-          trigger: aboutBase,
-          start: "top 80%",
-          end: "top 20%",
-          scrub: 0.5
+            self.lines.forEach((line, index) => {
+              const chars = line.querySelectorAll(".lines div");
+
+              timeline.to(chars, {
+                duration: 0.6,
+                opacity: 1,
+                stagger: 1,
+                ease: "expo.out",
+              }, index * 5);
+            });
+          });
         }
       }
     );
 
-    // SplitText.create(split, {
-    //   // type: "lines, words",
-    //   type: "lines, words",
-    //   mask: "lines",
-    //   autoSplit: true,
-    //   onSplit(self) {
-    //     return gsap.from(self.words, {
-    //       duration: 1,
-    //       y: 100,
-    //       autoAlpha: 0,
-    //       stagger: 0.05
-    //     });
-    //   }
-    // });
-
-    // return () => {
-    //   ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-    // };
+    return () => {
+      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+    };
   }, []);
 
   return (

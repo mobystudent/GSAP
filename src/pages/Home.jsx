@@ -5,7 +5,7 @@ import Intro from "../components/Intro";
 import Info from "../components/Info";
 import Workspace from "../components/Workspace";
 import PrivateBases from "../components/PrivateBases";
-import Services from "../components/Services";
+import FourBlocks from "../components/FourBlocks";
 import InterestedIn from "../components/InterestedIn";
 import Footer from "../components/Footer";
 
@@ -36,7 +36,7 @@ export default function Home() {
         />
         <Workspace />
         <PrivateBases />
-        <Services />
+        <FourBlocks />
         <InterestedIn />
       </main>
       <Footer />
