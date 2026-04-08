@@ -10,6 +10,7 @@ export default function AboutBase() {
   useEffect(() => {
     const aboutBase = document.querySelector(".about-base");
     const aboutBaseTitle = document.querySelector(".about-base__title");
+    const aboutBaseText = document.querySelector(".about-base__text");
 
     SplitText.create(aboutBaseTitle, {
         type: "lines, chars",
@@ -41,6 +42,28 @@ export default function AboutBase() {
         }
       }
     );
+
+    SplitText.create(aboutBaseText, {
+      type: "lines",
+      linesClass: "line",
+      autoSplit: true,
+      mask: "lines",
+      onSplit: (self) => {
+        return gsap.from(self.lines, {
+          duration: 1,
+          yPercent: 30,
+          opacity: 0,
+          stagger: 0.1,
+          ease: "expo.out",
+          scrollTrigger: {
+            trigger: aboutBase,
+            start: "top top",
+            end: "bottom bottom",
+            markers: true
+          }
+        });
+      }
+    });
 
     return () => {
       ScrollTrigger.getAll().forEach(trigger => trigger.kill());

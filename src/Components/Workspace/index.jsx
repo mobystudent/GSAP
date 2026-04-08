@@ -1,31 +1,85 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {SplitText} from "gsap/SplitText";
+import Picture from "../../elements/Picture";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Workspace() {
   useEffect(() => {
-    const window = document.querySelector(".workspace__container")
+    const container = document.querySelector(".workspace__container");
+    const content = document.querySelectorAll(".line__text, .workspace__title, .workspace__text");
+    const slides = document.querySelectorAll(".workspace__slide");
+    const contentSplit = SplitText.create(content, {
+      type: "lines",
+    });
+    const sliderWS = gsap.timeline({
+      paused: true,
+      repeat: -1,
+      defaults: { ease: "power2.inOut" }
+    });
+    const totalSlides = slides.length;
+    const wsTimelineSection  = gsap.timeline({
+      scrollTrigger: {
+        trigger: container,
+        start: "top top",
+        end: "+=800",
+        pin: true,
+        scrub: true,
+        anticipatePin: 1,
+        onLeave: () => {
+          wsContentAnimation.restart();
+          sliderWS.play();
+        },
+        onLeaveBack: () => {
+          wsContentAnimation.timeScale(1.5).reverse();
+          sliderWS.pause(0);
+        }
+      },
+    });
 
-    gsap.fromTo(
-      window,
+    wsTimelineSection.fromTo(
+      container,
       {
-        clipPath: "inset(65% 80% 65% 80% round 50% 50% 0% 0%)",
+        clipPath: "inset(35% 40% 35% 40% round 50% 50% 0% 0%)",
+        scale: 0.8
       },
       {
         clipPath: "inset(0% 0% 0% 0% round 0% 0% 0% 0%)",
         ease: "none",
-        scrollTrigger: {
-          trigger: window,
-          start: "top center",
-          end: "387px center",
-          scrub: true,
-          pointerEvents: "none"
-        },
+        scale: 1,
+        pinSpacing: false
       }
-    )
-  }, [])
+    );
+
+    const wsContentAnimation = gsap.fromTo(
+      contentSplit.lines,
+      {
+        yPercent: 30,
+        opacity: 0
+      },
+      {
+        yPercent: 0,
+        opacity: 1,
+        stagger: 0.1,
+        ease: "expo.out",
+        duration: 1,
+        paused: true
+      }
+    );
+
+    const step = 100 / totalSlides;
+
+    sliderWS.to({}, { duration: 3 });
+    for (let i = 1; i < totalSlides; i++) {
+      sliderWS.to(".workspace__slider", {
+        keyframes: [
+          { xPercent: -step * i, duration: 1 }
+        ]
+      }).to({}, { duration: 3 });
+    }
+  }, []);
 
   return (
     <section className="workspace">
@@ -51,6 +105,38 @@ export default function Workspace() {
                 Learn more
               </button>
             </footer>
+          </div>
+        </div>
+        <div className="workspace__slider">
+          <div className="workspace__slide">
+            <Picture
+              folderName='workspace'
+              fileName='workspace'
+              alt='workspace picture'
+              resolution='jpg'
+              width='1440'
+              height='785'
+            />
+          </div>
+          <div className="workspace__slide">
+            <Picture
+              folderName='workspace'
+              fileName='workspace'
+              alt='workspace picture'
+              resolution='jpg'
+              width='1440'
+              height='785'
+            />
+          </div>
+          <div className="workspace__slide">
+            <Picture
+              folderName='workspace'
+              fileName='workspace'
+              alt='workspace picture'
+              resolution='jpg'
+              width='1440'
+              height='785'
+            />
           </div>
         </div>
       </div>

@@ -161,7 +161,7 @@ body {
 }
 
 .header__mobile-menu {
-  display: flex;
+  display: none;
   flex-flow: column;
   justify-content: space-between;
   row-gap: 30px;
@@ -198,6 +198,10 @@ body {
   .header__logo img {
     width: 110px;
     height: 20px;
+  }
+
+  .header__mobile-menu {
+    display: flex;
   }
 
   .header__mobile-menu .nav__link--contact {
@@ -662,14 +666,7 @@ body {
   padding-block: 35px 30px;
   container-type: inline-size;
   container-name: workspace;
-  background-image: image-set(
-    url("../../public/images/workspace/workspace.webp") type("image/webp") 1x,
-    url("../../public/images/workspace/workspace@2x.webp") type("image/webp") 2x,
-    url("../../public/images/workspace/workspace.jpg") type("image/jpeg") 1x
-  );
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  overflow: hidden;
   min-height: calc(100vh - 70px);
   z-index: 0;
 }
@@ -691,8 +688,11 @@ body {
 .workspace__wrap {
   display: flex;
   flex-flow: column;
-  row-gap: 25px;
   max-width: 375px;
+
+  div:nth-child(2) {
+    margin-bottom: 25px;
+  }
 }
 
 .workspace__title {
@@ -706,6 +706,26 @@ body {
 .workspace__text {
   color: $color-ivory;
   margin: 0;
+}
+
+.workspace__slider {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  width: 300%;
+  height: 100%;
+  z-index: -1;
+}
+
+.workspace__slide {
+  width: 100%;
+  height: 100%;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
 @container workspace (max-width: 768px) {
