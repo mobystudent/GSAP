@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { NavLink } from "react-router-dom";
 import { headerPages, contactPage } from '../../data';
 import gsap from "gsap";
 
@@ -8,7 +9,21 @@ export default function Header() {
   const navList = headerPages.map((item) => {
     return (
       <li key={ item.title } className="nav__item">
-        <a className="nav__link" href={ item.href }>{ item.title }</a>
+        {
+          item.href && item.href !== "#" ? (
+            <NavLink
+              to={ item.href }
+              end={item.href === "/"}
+              className={({ isActive }) =>
+                `nav__link ${ isActive ? 'nav__link--active' : ''}`.trim()
+              }
+            >
+              { item.title }
+            </NavLink>
+          ) : (
+            <a className="nav__link" href="#">{ item.title }</a>
+          )
+        }
       </li>
     );
   });

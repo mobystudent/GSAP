@@ -9,7 +9,7 @@ export const headerPages = [
   },
   {
     title: 'About',
-    href: '/About'
+    href: '/about'
   },
   {
     title: 'Bases',
